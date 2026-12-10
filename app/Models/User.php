@@ -1,3 +1,4 @@
+
 <?php
 
 namespace App\Models;
@@ -22,6 +23,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
 
     /**
@@ -45,5 +47,26 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    // Nilai role yang dipakai di seluruh aplikasi
+    public const ROLE_ADMIN = 'admin';
+    public const ROLE_COUNSELOR = 'counselor';
+    public const ROLE_STAFF = 'staff';
+    public const ROLE_OSIS = 'osis';
+
+    public function hasRole(string ...$roles): bool
+    {
+        return in_array($this->role, $roles, true);
+    }
+
+    public function violationsRecorded()
+    {
+        return $this->hasMany(Violation::class, 'recorded_by');
+    }
+
+    public function osisReports()
+    {
+        return $this->hasMany(OsisReport::class, 'reported_by');
     }
 }
